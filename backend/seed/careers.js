@@ -1,0 +1,96 @@
+// Career catalogue. Levels run 1-5; importance 3 = core skill.
+const R = {
+  HTML: ['MDN: Learn HTML', 'https://developer.mozilla.org/en-US/docs/Learn/HTML'],
+  CSS: ['MDN: Learn CSS', 'https://developer.mozilla.org/en-US/docs/Learn/CSS'],
+  JavaScript: ['The Modern JavaScript Tutorial', 'https://javascript.info'],
+  React: ['React: Learn', 'https://react.dev/learn'],
+  Git: ['Pro Git book', 'https://git-scm.com/book'],
+  'Responsive Design': ['web.dev: Learn Responsive Design', 'https://web.dev/learn/design'],
+  Figma: ['Figma resource library', 'https://www.figma.com/resource-library/'],
+  'UI Design Principles': ['Laws of UX', 'https://lawsofux.com'],
+  'User Research': ['Nielsen Norman Group articles', 'https://www.nngroup.com/articles/'],
+  Wireframing: ['Figma resource library', 'https://www.figma.com/resource-library/'],
+  Prototyping: ['Figma resource library', 'https://www.figma.com/resource-library/'],
+  'Visual Design': ['Material Design 3', 'https://m3.material.io'],
+  'Node.js': ['Node.js: Learn', 'https://nodejs.org/en/learn'],
+  MongoDB: ['MongoDB University', 'https://learn.mongodb.com'],
+  'REST APIs': ['MDN: HTTP overview', 'https://developer.mozilla.org/en-US/docs/Web/HTTP'],
+  Excel: ['Microsoft Excel help', 'https://support.microsoft.com/excel'],
+  SQL: ['SQLBolt interactive lessons', 'https://sqlbolt.com'],
+  Python: ['The Python Tutorial', 'https://docs.python.org/3/tutorial/'],
+  Pandas: ['pandas: Getting started', 'https://pandas.pydata.org/docs/getting_started/'],
+  Statistics: ['Khan Academy: Statistics', 'https://www.khanacademy.org/math/statistics-probability'],
+  'Data Visualization': ['From Data to Viz', 'https://www.data-to-viz.com'],
+};
+const s = (skill, level, importance, prerequisites = []) => ({
+  skill, level, importance, prerequisites,
+  resource: { title: R[skill][0], url: R[skill][1] },
+});
+
+export default [
+  {
+    slug: 'frontend-developer', name: 'Frontend Developer', icon: '💻',
+    tagline: 'Build the parts of websites and apps people see and click.',
+    description: 'Frontend developers turn designs into fast, accessible, responsive interfaces using HTML, CSS and JavaScript, usually with a framework like React.',
+    dayToDay: 'You will build page layouts and components, connect them to APIs, fix browser and mobile bugs, review teammates\u2019 code and work closely with designers.',
+    tags: ['web', 'frontend', 'react', 'developer', 'coding'],
+    requiredSkills: [s('HTML', 4, 3), s('CSS', 4, 3, ['HTML']), s('JavaScript', 4, 3, ['HTML']), s('Responsive Design', 3, 2, ['CSS']), s('React', 3, 2, ['JavaScript']), s('Git', 2, 1)],
+    projects: [
+      { title: 'Personal portfolio website', skills: ['HTML', 'CSS', 'Responsive Design'] },
+      { title: 'Weather app using a public API', skills: ['JavaScript', 'React'] },
+      { title: 'Team task board with a Git workflow', skills: ['React', 'Git'] },
+    ],
+  },
+  {
+    slug: 'ui-ux-designer', name: 'UI/UX Designer', icon: '🎨',
+    tagline: 'Design products that are easy and pleasant to use.',
+    description: 'UI/UX designers research what people need, sketch flows and screens, and test prototypes so the final product feels clear and usable.',
+    dayToDay: 'You will talk to users, draw wireframes, build prototypes in Figma, present ideas to developers and product managers, and improve designs after testing.',
+    tags: ['design', 'ux', 'ui', 'figma', 'creative'],
+    requiredSkills: [s('UI Design Principles', 4, 3), s('Figma', 4, 3), s('Wireframing', 3, 2, ['UI Design Principles']), s('User Research', 3, 2), s('Prototyping', 3, 2, ['Figma', 'Wireframing']), s('HTML', 2, 1), s('CSS', 2, 1, ['HTML'])],
+    projects: [
+      { title: 'Redesign one screen flow of an app you use', skills: ['Figma', 'Wireframing', 'Prototyping'] },
+      { title: 'Usability test of a campus app with 5 people', skills: ['User Research'] },
+      { title: 'Mini design system (colours, type, buttons)', skills: ['UI Design Principles', 'Figma'] },
+    ],
+  },
+  {
+    slug: 'web-designer', name: 'Web Designer', icon: '🖌️',
+    tagline: 'Create beautiful, working websites for people and brands.',
+    description: 'Web designers combine visual design with enough HTML and CSS to build polished sites, from landing pages to small business websites.',
+    dayToDay: 'You will design layouts, choose colours and typography, build pages in code or a site builder, and make sure they look right on every screen size.',
+    tags: ['web', 'design', 'creative', 'websites'],
+    requiredSkills: [s('Visual Design', 4, 3), s('HTML', 4, 3), s('CSS', 4, 3, ['HTML']), s('Responsive Design', 4, 2, ['CSS']), s('Figma', 3, 2), s('JavaScript', 2, 1, ['HTML'])],
+    projects: [
+      { title: 'Landing page built from scratch', skills: ['HTML', 'CSS', 'Responsive Design'] },
+      { title: 'Style tile and brand page for a made-up business', skills: ['Visual Design', 'Figma'] },
+      { title: 'Animated hero section with JavaScript', skills: ['JavaScript', 'CSS'] },
+    ],
+  },
+  {
+    slug: 'full-stack-developer', name: 'Full Stack Developer', icon: '🧩',
+    tagline: 'Build both the interface and the server behind it.',
+    description: 'Full stack developers work across the whole product: the screens people use, the APIs behind them and the database that stores the data.',
+    dayToDay: 'You will design APIs, write database queries, build UI components, deploy features and debug problems anywhere in the stack.',
+    tags: ['web', 'backend', 'mern', 'developer', 'coding', 'fullstack'],
+    requiredSkills: [s('HTML', 3, 2), s('CSS', 3, 2, ['HTML']), s('JavaScript', 4, 3, ['HTML']), s('React', 3, 2, ['JavaScript']), s('Node.js', 3, 3, ['JavaScript']), s('REST APIs', 3, 3, ['Node.js']), s('MongoDB', 3, 3, ['Node.js']), s('Git', 3, 2)],
+    projects: [
+      { title: 'Notes app with login (Node, MongoDB, JWT)', skills: ['Node.js', 'MongoDB', 'REST APIs'] },
+      { title: 'MERN expense tracker', skills: ['React', 'Node.js', 'MongoDB'] },
+      { title: 'Open-source style project with pull requests', skills: ['Git', 'JavaScript'] },
+    ],
+  },
+  {
+    slug: 'data-analyst', name: 'Data Analyst', icon: '📊',
+    tagline: 'Turn raw data into answers people can act on.',
+    description: 'Data analysts collect and clean data, find patterns with SQL, spreadsheets and Python, and present the findings as clear charts and stories.',
+    dayToDay: 'You will pull data with SQL, clean it, analyse trends, build dashboards and explain results to people who are not data experts.',
+    tags: ['data', 'analytics', 'sql', 'python', 'statistics'],
+    requiredSkills: [s('SQL', 4, 3), s('Excel', 3, 2), s('Statistics', 3, 3), s('Python', 3, 2), s('Pandas', 3, 2, ['Python']), s('Data Visualization', 3, 2)],
+    projects: [
+      { title: 'Sales dashboard in Excel', skills: ['Excel', 'Data Visualization'] },
+      { title: 'SQL analysis of a public dataset', skills: ['SQL', 'Statistics'] },
+      { title: 'Python exploratory analysis notebook', skills: ['Python', 'Pandas', 'Data Visualization'] },
+    ],
+  },
+];
