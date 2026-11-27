@@ -1,3 +1,4 @@
+
 # SkillBridge
 
 A MERN app that checks your skills against a career, explains the result in plain language,
