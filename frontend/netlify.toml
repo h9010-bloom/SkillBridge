@@ -1,0 +1,11 @@
+# This file lives in the site's base directory (frontend/), so paths here are
+# relative to frontend/. Vite writes its production build to frontend/dist.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Single-page app: let React Router handle client-side routes on refresh/deep links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
